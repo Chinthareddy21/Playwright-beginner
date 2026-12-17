@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playwright actions practice</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f6f4;--card:#fff;--ink:#14241d;--line:#c5d3cc;--accent:#14704a;--code:#e6eeea}
+@media (prefers-color-scheme:dark){:root{--bg:#101a16;--card:#17241e;--ink:#e4efe9;--line:#31463c;--accent:#5fd39c;--code:#0c1511}}
+body{margin:0;padding:24px 16px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:960px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}main>h1,main>p{grid-column:1/-1;margin:0}
+h1{margin:0 0 4px}h2{font:600 1.1rem ui-monospace,monospace;color:var(--accent);margin:0}
+section{background:var(--card);border:2px solid var(--accent);border-radius:10px;padding:18px;min-height:150px;box-shadow:0 3px 8px #0002}
+p{margin:4px 0 12px}
+input,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 12px;max-width:100%}
+button{cursor:pointer}
+:focus{outline:3px solid var(--accent);outline-offset:2px}
+output{display:inline-block;margin-left:8px;color:var(--accent);font-weight:600}
+.menu ul{display:none;margin:4px 0 0}.menu:hover ul{display:block}
+</style>
+</head>
+<body>
+<main>
+<h1>Playwright actions practice</h1>
+<p>Nine methods. Try each action on its element.</p>
+
+<section><h2>1. click()</h2><p>Click Login.</p>
+<button id="login">Login</button><output id="o1"></output></section>
+
+<section><h2>2. dblclick()</h2><p>Double-click the button.</p>
+<button id="dbl">Double-click me</button><output id="o2"></output></section>
+
+<section><h2>3. fill()</h2><p>Enter a username.</p>
+<input id="user" aria-label="Username" placeholder="Username"><output id="o3"></output></section>
+
+<section><h2>4. clear()</h2><p>Clear the username.</p>
+<input id="clr" aria-label="Saved username" value="old_user"><output id="o4"></output></section>
+
+<section><h2>5. press()</h2><p>Press Enter in the search box.</p>
+<input id="search" aria-label="Search" placeholder="Search"><output id="o5"></output></section>
+
+<section><h2>6. pressSequentially()</h2><p>Type character by character.</p>
+<input id="seq" aria-label="City" placeholder="City"><output id="o6"></output></section>
+
+<section><h2>7. hover()</h2><p>Hover over the menu.</p>
+<div class="menu"><button>Products</button><ul><li>Laptops</li><li>Phones</li></ul></div></section>
+
+<section><h2>8. focus()</h2><p>Focus on the input.</p>
+<input id="foc" aria-label="Email" placeholder="Email"><output id="o8"></output></section>
+
+<section><h2>9. blur()</h2><p>Remove focus from the input.</p>
+<input id="blr" aria-label="Phone" placeholder="Phone"><output id="o9"></output></section>
+</main>
+<script>
+const on=(id,ev,out,fn)=>document.getElementById(id).addEventListener(ev,e=>{const t=fn(e);if(t!==undefined)document.getElementById(out).textContent=t});
+on('login','click','o1',()=>'Login clicked');
+on('dbl','dblclick','o2',()=>'Double-clicked');
+on('user','input','o3',e=>'Value: '+e.target.value);
+on('clr','input','o4',e=>e.target.value?'Value: '+e.target.value:'Cleared');
+on('search','keydown','o5',e=>e.key==='Enter'?'Enter pressed':undefined);
+let keys=0;
+on('seq','keydown','o6',()=>'Key presses: '+(++keys));
+on('foc','focus','o8',()=>'Focused');
+on('foc','blur','o8',()=>'');
+on('blr','focus','o9',()=>'Focused');
+on('blr','blur','o9',e=>e.target.value?'Blurred':'Blurred: phone is required');
+</script>
+</body>
+</html>
